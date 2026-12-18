@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Geumcheon AI Studio — 실무에 바로 쓰는 AI 에이전트 스킬과 워크플로 가이드.">
+  <title>Geumcheon AI Studio — AI Skills & Workflow Guides</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --bg-soft: #101a2c;
+      --panel: #121f33;
+      --panel-2: #16243a;
+      --line: rgba(187, 207, 237, .14);
+      --text: #f5f8ff;
+      --muted: #aab8ce;
+      --accent: #8bb8ff;
+      --accent-strong: #5d9cff;
+      --mint: #8ce4c1;
+      --radius: 22px;
+      --shadow: 0 20px 60px rgba(0,0,0,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(63, 117, 204, .16), transparent 36rem),
+        radial-gradient(ellipse at 8% 32%, rgba(48, 109, 120, .10), transparent 32rem),
+        var(--bg);
+      font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { padding: 23px 0; border-bottom: 1px solid rgba(187,207,237,.08); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: -.025em; }
+    .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; color: #091321; background: linear-gradient(135deg, #c2dcff, #76aaff); font-size: 15px; font-weight: 900; box-shadow: 0 6px 24px rgba(93,156,255,.24); }
+    .brand small { display: block; margin-top: -3px; color: var(--muted); font-size: 10px; font-weight: 550; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-link { color: #d6e1f1; font-size: 13px; text-decoration: none; }
+    .nav-link:hover { color: var(--accent); }
+    .hero { padding: 83px 0 61px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid rgba(140,228,193,.22); border-radius: 999px; background: rgba(140,228,193,.06); color: var(--mint); font-size: 12px; font-weight: 700; letter-spacing: .035em; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px rgba(140,228,193,.72); }
+    h1 { max-width: 850px; margin: 22px auto 18px; font-size: clamp(38px, 7vw, 68px); line-height: 1.08; letter-spacing: -.055em; }
+    .gradient-text { color: transparent; background: linear-gradient(95deg, #f5f8ff 6%, #9cc4ff 53%, #91ead0 100%); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: clamp(15px, 2vw, 18px); }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 19px; border: 1px solid transparent; border-radius: 12px; font-size: 14px; font-weight: 750; text-decoration: none; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #071322; background: linear-gradient(135deg, #c3ddff, #81b2ff); box-shadow: 0 9px 28px rgba(93,156,255,.2); }
+    .btn-primary:hover { background: linear-gradient(135deg, #d4e7ff, #9bc2ff); }
+    .btn-quiet { border-color: var(--line); color: #e1eaf7; background: rgba(255,255,255,.035); }
+    .btn-quiet:hover { border-color: rgba(139,184,255,.45); background: rgba(139,184,255,.08); }
+    .trust-note { margin-top: 15px; color: #7f91aa; font-size: 12px; }
+    .section { padding: 42px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 4vw, 31px); letter-spacing: -.035em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .section-kicker { margin-bottom: 7px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .bundle-card { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(230px, .65fr); gap: 25px; padding: clamp(25px, 5vw, 43px); border: 1px solid rgba(139,184,255,.31); border-radius: 26px; background: linear-gradient(120deg, rgba(31,52,81,.96), rgba(18,31,51,.98) 72%); box-shadow: var(--shadow); }
+    .bundle-card::after { position: absolute; width: 260px; height: 260px; right: -90px; top: -130px; border-radius: 50%; background: rgba(104,164,255,.12); filter: blur(8px); content: ""; pointer-events: none; }
+    .bundle-content, .bundle-aside { position: relative; z-index: 1; }
+    .badge { display: inline-block; padding: 6px 10px; border-radius: 8px; color: #091421; background: var(--mint); font-size: 10px; font-weight: 900; letter-spacing: .12em; }
+    .bundle-card h3 { margin: 14px 0 8px; font-size: clamp(24px, 4vw, 34px); line-height: 1.18; letter-spacing: -.04em; }
+    .bundle-card p { max-width: 600px; margin: 0; color: #bdcbe0; font-size: 15px; }
+    .included { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; }
+    .included span { padding: 6px 10px; border: 1px solid rgba(206,223,248,.13); border-radius: 999px; color: #dce8fa; background: rgba(5,14,27,.2); font-size: 12px; }
+    .bundle-aside { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 25px; border-left: 1px solid rgba(206,223,248,.13); }
+    .price { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; }
+    .price strong { font-size: 49px; line-height: 1; letter-spacing: -.06em; }
+    .price span { color: #b5c3d8; font-size: 14px; }
+    .bundle-aside .saving-note { margin: 2px 0 20px; color: #a9bad1; font-size: 12px; }
+    .bundle-aside .btn { width: 100%; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .product-card { display: flex; flex-direction: column; min-height: 275px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, rgba(19,32,52,.96), rgba(15,25,41,.96)); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .product-card:hover { transform: translateY(-3px); border-color: rgba(139,184,255,.38); background: linear-gradient(160deg, rgba(25,42,67,.98), rgba(15,25,41,.98)); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(139,184,255,.16); border-radius: 12px; color: var(--accent); background: rgba(139,184,255,.08); font-size: 16px; font-weight: 800; }
+    .type { color: #8294ae; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .product-card h3 { margin: 0 0 9px; font-size: 18px; line-height: 1.34; letter-spacing: -.025em; }
+    .product-card .subtitle { margin: -3px 0 9px; color: #91a2bb; font-size: 12px; }
+    .product-card p { margin: 0 0 22px; color: var(--muted); font-size: 13px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(187,207,237,.09); }
+    .card-price { font-size: 16px; font-weight: 800; white-space: nowrap; }
+    .card-price small { display: block; color: #8294ae; font-size: 10px; font-weight: 500; }
+    .buy-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 13px; border: 1px solid rgba(139,184,255,.25); border-radius: 10px; color: #d8e8ff; background: rgba(139,184,255,.07); font-size: 12px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .buy-link:hover { color: #071322; background: var(--accent); }
+    .faq-section { padding: 72px 0 76px; }
+    .faq-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 55px; }
+    .faq-intro h2 { margin: 0; font-size: clamp(27px, 4vw, 35px); line-height: 1.15; letter-spacing: -.04em; }
+    .faq-intro p { color: var(--muted); font-size: 14px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { position: relative; padding: 18px 36px 18px 0; color: #eaf1fc; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { position: absolute; right: 4px; content: "+"; color: var(--accent); font-size: 22px; font-weight: 400; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: -4px 0 19px; padding-right: 25px; color: var(--muted); font-size: 13px; }
+    footer { padding: 25px 0 33px; border-top: 1px solid rgba(187,207,237,.09); color: #91a2bb; font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .footer-brand { color: #dce6f5; font-weight: 750; }
+    footer a { color: #b8c9e0; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    .footer-right { display: flex; align-items: center; gap: 18px; }
+    @media (max-width: 820px) {
+      .bundle-card { grid-template-columns: 1fr; }
+      .bundle-aside { padding: 22px 0 0; border-top: 1px solid rgba(206,223,248,.13); border-left: 0; }
+      .bundle-aside .btn { width: auto; min-width: 220px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .faq-layout { grid-template-columns: 1fr; gap: 25px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      .topbar { padding: 17px 0; }
+      .nav-link { font-size: 12px; }
+      .hero { padding: 61px 0 41px; }
+      h1 { font-size: clamp(38px, 11vw, 53px); }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; width: min(100%, 330px); margin: 25px auto 0; }
+      .btn { min-height: 50px; }
+      .section { padding: 31px 0; }
+      .section-heading { display: block; }
+      .bundle-card { padding: 23px 20px; border-radius: 20px; }
+      .bundle-card h3 { font-size: 25px; }
+      .bundle-aside .btn { width: 100%; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .product-card { min-height: unset; padding: 20px; }
+      .product-card p { margin-bottom: 20px; }
+      .faq-section { padding: 53px 0 59px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-right { align-items: flex-start; flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="#top" aria-label="Geumcheon AI Studio 홈">
+        <span class="brand-mark">G</span>
+        <span>Geumcheon AI Studio<small>Practical AI tools & guides</small></span>
+      </a>
+      <a class="nav-link" href="#products">상품 둘러보기 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> BUILT FOR REAL WORK</span>
+      <h1><span class="gradient-text">AI로 더 잘 일하는</span><br>실전 도구와 가이드</h1>
+      <p class="hero-copy">반복 업무는 가볍게, 중요한 일에는 더 집중할 수 있도록.<br>바로 적용할 수 있는 에이전트 스킬과 AI 워크플로를 만나보세요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#bundle">번들 먼저 보기 <span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="btn btn-quiet" href="#products">전체 상품 보기</a>
+      </div>
+      <p class="trust-note">Practical agent skills and workflow guides — made for creators and small teams.</p>
+    </section>
+
+    <section class="section wrap" id="bundle" aria-labelledby="bundle-title">
+      <div class="section-heading">
+        <div><div class="section-kicker">Start here</div><h2>가장 알찬 선택, 스킬 팩 번들</h2><p>검수부터 운영 계산까지, 실무에 바로 쓰는 3종을 한 번에.</p></div>
+      </div>
+      <article class="bundle-card">
+        <div class="bundle-content">
+          <span class="badge">BEST VALUE</span>
+          <h3 id="bundle-title">Geumcheon Agent Skill Pack Vol.1</h3>
+          <p>EPUB QA, Package Guard, Restaurant Cost 스킬을 하나의 실전 번들로 만나보세요. 총 21개 파일로 구성되어 있습니다.</p>
+          <div class="included" aria-label="포함 상품"><span>epub-qa</span><span>package-guard</span><span>restaurant-cost</span><span>21 files</span></div>
+          <a class="btn btn-primary" href="https://junggakahn.gumroad.com/l/geumcheon-agent-skill-pack-vol-1" target="_blank" rel="noopener noreferrer">번들 구매하기 <span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+        <aside class="bundle-aside" aria-label="번들 가격">
+          <div class="price"><strong>$39</strong><span>USD</span></div>
+          <p class="saving-note">한 번의 구매로 3가지 실무 스킬을</p>
+          <a class="btn btn-quiet" href="https://junggakahn.gumroad.com/l/geumcheon-agent-skill-pack-vol-1" target="_blank" rel="noopener noreferrer">Gumroad에서 자세히 보기</a>
+        </aside>
+      </article>
+    </section>
+
+    <section class="section wrap" id="products" aria-labelledby="products-title">
+      <div class="section-heading">
+        <div><div class="section-kicker">The collection</div><h2 id="products-title">필요한 도구를 골라보세요</h2><p>에이전트 스킬과 실전 AI 워크플로 가이드</p></div>
+      </div>
+      <div class="grid">
+        <article class="product-card">
+          <div class="card-top"><span class="icon" aria-hidden="true">✓</span><span class="type">Agent Skill</span></div>
+          <h3>package-guard</h3><p class="subtitle">Geumcheon Agent Skill</p>
+          <p>배포와 릴리즈 전에 패키지 및 산출물을 자동으로 검수하는 에이전트 스킬.</p>
+          <div class="card-footer"><span class="card-price">$14 <small>USD</small></span><a class="buy-link" href="https://junggakahn.gumroad.com/l/geumcheon-package-guard" target="_blank" rel="noopener noreferrer">구매하기 ↗</a></div>
+        </article>
+        <article class="product-card">
+          <div class="card-top"><span class="icon" aria-hidden="true">▤</span><span class="type">Agent Skill</span></div>
+          <h3>epub-qa</h3><p class="subtitle">Geumcheon Agent Skill</p>
+          <p>전자책 EPUB 2.0/3.0 규격과 유페이퍼 등록 기준을 자동으로 QA합니다.</p>
+          <div class="card-footer"><span class="card-price">$14 <small>USD</small></span><a class="buy-link" href="https://junggakahn.gumroad.com/l/geumcheon-epub-qa" target="_blank" rel="noopener noreferrer">구매하기 ↗</a></div>
+        </article>
+        <article class="product-card">
+          <div class="card-top"><span class="icon" aria-hidden="true">₩</span><span class="type">Agent Skill</span></div>
+          <h3>restaurant-cost</h3><p class="subtitle">Geumcheon Agent Skill</p>
+          <p>식당·외식업 운영을 위한 원가율과 식자재 마진을 자동 계산하는 스킬.</p>
+          <div class="card-footer"><span class="card-price">$14 <small>USD</small></span><a class="buy-link" href="https://junggakahn.gumroad.com/l/geumcheon-restaurant-cost" target="_blank" rel="noopener noreferrer">구매하기 ↗</a></div>
+        </article>
+        <article class="product-card">
+          <div class="card-top"><span class="icon" aria-hidden="true">한</span><span class="type">PDF Guide · 한국어</span></div>
+          <h3>AI·업무 자동화 실전 가이드</h3><p class="subtitle">혼자서 10배 일하는 워크플로 · 국문 PDF, 17p</p>
+          <p>실전 사업자와 1인 크리에이터를 위한 AI 업무 자동화 실전서.</p>
+          <div class="card-footer"><span class="card-price">$14 <small>USD</small></span><a class="buy-link" href="https://junggakahn.gumroad.com/l/ai-workflow-automation-kr" target="_blank" rel="noopener noreferrer">구매하기 ↗</a></div>
+        </article>
+        <article class="product-card">
+          <div class="card-top"><span class="icon" aria-hidden="true">Aa</span><span class="type">PDF Guide · English</span></div>
+          <h3>Practical AI &amp; Workflow Automation</h3><p class="subtitle">Do 10x More Solo · English PDF, 17p</p>
+          <p>영문판 실전 자동화 가이드. Gumroad에서 KR+EN 콤보 옵션도 선택할 수 있습니다.</p>
+          <div class="card-footer"><span class="card-price">$14 <small>USD · KR+EN combo $19</small></span><a class="buy-link" href="https://junggakahn.gumroad.com/l/practical-ai-workflow-automation" target="_blank" rel="noopener noreferrer">구매 / 옵션 ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq-section wrap" id="faq" aria-labelledby="faq-title">
+      <div class="faq-layout">
+        <div class="faq-intro"><div class="section-kicker">FAQ</div><h2 id="faq-title">자주 묻는 질문</h2><p>구매 전 궁금한 내용을 확인해 보세요.</p></div>
+        <div class="faq-list">
+          <details><summary>구매 후 상품은 어떻게 받나요?</summary><p>각 상품의 ‘구매하기’ 버튼을 누르면 Gumroad 상품 페이지로 이동합니다. 결제와 파일 전달은 Gumroad에서 진행되며, 상품별 자세한 구성과 안내도 해당 페이지에서 확인하실 수 있습니다.</p></details>
+          <details><summary>번들과 단품은 무엇이 다른가요?</summary><p>번들에는 epub-qa, package-guard, restaurant-cost 세 가지 에이전트 스킬이 포함됩니다. 필요한 스킬만 원하시면 각 단품 상품 페이지를 이용해 주세요. 번들은 21개 파일로 구성되어 있습니다.</p></details>
+          <details><summary>영문 가이드와 국문 가이드를 함께 구매할 수 있나요?</summary><p>네. 영문 PDF 상품 페이지에서 KR+EN 콤보 옵션을 선택할 수 있으며, 안내된 콤보 가격은 $19입니다. 현재 표기 가격과 옵션은 Gumroad 결제 페이지에서 최종 확인해 주세요.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <div><span class="footer-brand">Geumcheon Studio</span><span> · Practical AI tools for better work.</span></div>
+      <div class="footer-right"><a href="mailto:junggakahn@gmail.com">junggakahn@gmail.com</a><span>© <span id="year">2026</span> Geumcheon AI Studio</span></div>
+    </div>
+  </footer>
+</body>
+</html>
