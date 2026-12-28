@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>적목인 문서 감정 추리 보드 — 『묵적의 조운』</title>
+  <style>
+    :root {
+      --bg-hanji: #F4EFE6;
+      --surface-paper: #FAF7F1;
+      --surface-mat: #EAE2D3;
+      --surface-dark: #25211D;
+      --ink-primary: #1E1B18;
+      --ink-secondary: #5A5248;
+      --ink-muted: #7C7266;
+      --border-ink: #D4C8B4;
+      --border-strong: #9B8D78;
+      --seal-red: #9E2A2B;
+      --seal-red-hover: #7E1F20;
+      --seal-red-soft: rgba(158, 42, 43, 0.08);
+      --jade-green: #2B5B4C;
+      --jade-green-soft: rgba(43, 91, 76, 0.09);
+      --gold-ochre: #8C6226;
+      --font-serif: "Batang", "AppleMyungjo", "NanumMyeongjo", "Noto Serif KR", Georgia, serif;
+      --font-sans: "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-paper: 0 2px 10px rgba(30, 27, 24, 0.06), 0 1px 2px rgba(30, 27, 24, 0.08);
+      --shadow-raised: 0 8px 24px rgba(30, 27, 24, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-hanji);
+      background-image:
+        radial-gradient(rgba(90, 82, 72, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(158, 42, 43, 0.02) 1px, transparent 0);
+      background-size: 28px 28px, 47px 47px;
+      background-position: 0 0, 14px 19px;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      color: inherit;
+      background: transparent;
+      border: none;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--seal-red);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .masthead {
+      border-top: 3px solid var(--ink-primary);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 14px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .seal-mark {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--seal-red);
+      border-radius: 5px;
+      color: var(--seal-red);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-shrink: 0;
+      background: var(--seal-red-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .title-block .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .score-chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      background: var(--surface-paper);
+      border: 1px solid var(--border-ink);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-ghost {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      background: transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-mat);
+      color: var(--ink-primary);
+    }
+
+    /* Rules Strip */
+    .rules-bar {
+      background: var(--surface-paper);
+      border: 1px solid var(--border-ink);
+      border-left: 3px solid var(--seal-red);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .rules-bar strong {
+      color: var(--ink-primary);
+      font-family: var(--font-serif);
+      display: block;
+      margin-bottom: 1px;
+      font-size: 0.82rem;
+    }
+
+    /* Case Stepper */
+    .case-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .case-tab {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--surface-paper);
+      border: 1px solid var(--border-ink);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .case-tab:hover {
+      border-color: var(--border-strong);
+      background: #FCF9F4;
+    }
+
+    .case-tab[aria-selected="true"] {
+      border-color: var(--ink-primary);
+      background: var(--surface-paper);
+      box-shadow: inset 0 -3px 0 var(--seal-red);
+    }
+
+    .case-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .case-tab-title {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+
+    .status-dot.correct {
+      color: var(--jade-green);
+      background: var(--jade-green-soft);
+      border-color: rgba(43, 91, 76, 0.35);
+    }
+
+    .status-dot.wrong {
+      color: var(--seal-red);
+      background: var(--seal-red-soft);
+      border-color: rgba(158, 42, 43, 0.35);
+    }
+
+    .status-dot.pending {
+      color: var(--ink-muted);
+      background: var(--surface-mat);
+    }
+
+    /* Main Board */
+    .board {
+      background: var(--surface-paper);
+      border: 1px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-paper);
+      overflow: hidden;
+    }
+
+    .case-header {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid var(--border-ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      background: linear-gradient(180deg, #FCF9F4 0%, #F6F1E8 100%);
+    }
+
+    .case-title-wrap h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 2.5vw, 1.3rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .case-meta {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--seal-red);
+      border: 1px solid rgba(158, 42, 43, 0.45);
+      background: var(--seal-red-soft);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      min-height: 410px;
+    }
+
+    /* Left: Inspection Table */
+    .inspection-pane {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .evidence-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ev-tab {
+      padding: 8px 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-ink);
+      background: var(--bg-hanji);
+      border-radius: var(--radius-sm);
+      transition: all 0.14s ease;
+    }
+
+    .ev-tab:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .ev-tab[aria-selected="true"] {
+      color: var(--surface-paper);
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+    }
+
+    .viewer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      background: var(--surface-paper);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      border-color: var(--seal-red);
+      color: var(--seal-red);
+      background: var(--seal-red-soft);
+    }
+
+    .toggle-btn.alt[aria-pressed="true"] {
+      border-color: var(--jade-green);
+      color: var(--jade-green);
+      background: var(--jade-green-soft);
+    }
+
+    .viewer-stage {
+      position: relative;
+      background: var(--surface-mat);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      min-height: 258px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .viewer-stage-inner {
+      width: 100%;
+      max-width: 440px;
+      transition: transform 0.25s ease;
+      transform-origin: center center;
+    }
+
+    .viewer-stage.is-zoomed .viewer-stage-inner {
+      transform: scale(1.26);
+    }
+
+    .viewer-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+    }
+
+    .zoom-caption {
+      position: absolute;
+      bottom: 7px;
+      right: 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(30, 27, 24, 0.8);
+      color: #FAF7F1;
+      pointer-events: none;
+    }
+
+    .lens-ring {
+      position: absolute;
+      inset: 10px;
+      border: 1.5px dashed rgba(158, 42, 43, 0.55);
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .viewer-stage.is-zoomed .lens-ring {
+      opacity: 1;
+    }
+
+    .evidence-caption {
+      background: #F6F1E8;
+      border: 1px solid var(--border-ink);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+    }
+
+    .evidence-caption-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .evidence-caption-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .evidence-hint-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-ochre);
+    }
+
+    .evidence-caption p {
+      margin: 0;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Right: Deduction & Verdict */
+    .verdict-pane {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: #FAF7F1;
+    }
+
+    .clue-checklist h3,
+    .verdict-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .clue-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clue-item {
+      border: 1px solid var(--border-ink);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      background: var(--bg-hanji);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .clue-item .clue-label {
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .clue-item .clue-val {
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .clue-item.checked {
+      border-color: var(--border-strong);
+      background: #FCF9F4;
+    }
+
+    .verdict-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .choice-btn {
+      padding: 11px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-hanji);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--ink-primary);
+      background: #EFE9DD;
+    }
+
+    .choice-btn[data-choice="genuine"][aria-pressed="true"] {
+      border-color: var(--jade-green);
+      background: var(--jade-green-soft);
+      color: var(--jade-green);
+    }
+
+    .choice-btn[data-choice="forged"][aria-pressed="true"] {
+      border-color: var(--seal-red);
+      background: var(--seal-red-soft);
+      color: var(--seal-red);
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--seal-red);
+      color: #FAF7F1;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--seal-red-hover);
+    }
+
+    .btn-submit:disabled {
+      background: var(--border-strong);
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Feedback Box */
+    .feedback-card {
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      border: 1px solid var(--border-ink);
+      background: #F6F1E8;
+      position: relative;
+      animation: stampIn 0.24s ease-out;
+    }
+
+    .feedback-card.is-correct {
+      border-color: rgba(43, 91, 76, 0.5);
+      background: var(--jade-green-soft);
+    }
+
+    .feedback-card.is-wrong {
+      border-color: rgba(158, 42, 43, 0.45);
+      background: var(--seal-red-soft);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-verdict {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .feedback-card.is-correct .feedback-verdict {
+      color: var(--jade-green);
+    }
+
+    .feedback-card.is-wrong .feedback-verdict {
+      color: var(--seal-red);
+    }
+
+    .stamp-badge {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1.5px solid currentColor;
+      padding: 1px 6px;
+      border-radius: 3px;
+      transform: rotate(-3deg);
+    }
+
+    .feedback-comment {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--ink-primary);
+    }
+
+    .feedback-speaker {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .btn-next {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--ink-primary);
+      border-radius: var(--radius-sm);
+      background: var(--ink-primary);
+      color: var(--surface-paper);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .btn-next:hover {
+      background: #35302A;
+    }
+
+    /* Summary Banner */
+    .summary-card {
+      background: var(--surface-paper);
+      border: 2px solid var(--ink-primary);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-raised);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      animation: stampIn 0.28s ease-out;
+    }
+
+    .ending-seal {
+      width: 72px;
+      height: 72px;
+      border: 3px solid var(--seal-red);
+      border-radius: 8px;
+      background: var(--seal-red-soft);
+      color: var(--seal-red);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(-4deg);
+      flex-shrink: 0;
+    }
+
+    .ending-seal.tier-mid {
+      border-color: var(--gold-ochre);
+      color: var(--gold-ochre);
+      background: rgba(140, 98, 38, 0.09);
+    }
+
+    .ending-seal.tier-high {
+      border-color: var(--jade-green);
+      color: var(--jade-green);
+      background: var(--jade-green-soft);
+    }
+
+    .summary-body h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-primary);
+    }
+
+    .summary-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .btn-restart {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--seal-red);
+      color: #FAF7F1;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .btn-restart:hover {
+      background: var(--seal-red-hover);
+    }
+
+    /* Footer */
+    .footer-note {
+      border-top: 1px solid var(--border-ink);
+      padding-top: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .footer-note .brand-credit {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    /* Inline toast (replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink-primary);
+      color: var(--surface-paper);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow-raised);
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes stampIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .desk-grid {
+        grid-template-columns: 1fr;
+      }
+      .inspection-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-ink);
+      }
+      .rules-bar {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .summary-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .app-shell {
+        padding: 12px 12px 32px;
+      }
+      .case-tab-title {
+        font-size: 0.84rem;
+      }
+      .viewer-stage {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="brand-group">
+        <div class="seal-mark" aria-hidden="true">赤木<br/>印鑑</div>
+        <div class="title-block">
+          <h1>적목인 문서 감정 추리 보드</h1>
+          <p class="subtitle">『묵적의 조운(墨跡之漕運)』 · 해문포 문서 감정 실무판 · 금천</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="score-chip" id="scoreChip">감정 0 / 3</span>
+        <button type="button" class="btn-ghost" id="resetBtn">초기화</button>
+      </div>
+    </header>
+
+    <section class="rules-bar" aria-label="적목인 시차 감정 규칙">
+      <div><strong>① 적목묵 건조 시차</strong>주사·소나무 진액 배합. 사흘 말려야 손끝에 안 묻음.</div>
+      <div><strong>② 부적 목판 이원 대조</strong>배 탑재용·조창 보관용 2장 대조. ‘門’ 자 세로획과 보풀 확인.</div>
+      <div><strong>③ 관인·사인 형상 판별</strong>네모난 관인(方印) 여부와 둥근 비취 사인의 깨진 모서리 점검.</div>
+    </section>
+
+    <nav class="case-nav" aria-label="사건 파일 선택" id="caseNav"></nav>
+
+    <section class="summary-card hidden" id="summaryCard" aria-live="polite"></section>
+
+    <main class="board" id="boardRoot">
+      <div class="case-header">
+        <div class="case-title-wrap">
+          <h2 id="caseTitle">사건 파일</h2>
+          <p class="case-meta" id="caseMeta"></p>
+        </div>
+        <span class="time-badge" id="caseDay"></span>
+      </div>
+
+      <div class="desk-grid">
+        <section class="inspection-pane" aria-label="물증 감정대">
+          <div class="evidence-tabs" role="tablist" aria-label="3종 물증 전환" id="evidenceTabs">
+            <button type="button" role="tab" class="ev-tab" data-ev="note" aria-selected="true">어음 (부전)</button>
+            <button type="button" role="tab" class="ev-tab" data-ev="block" aria-selected="false">목판 (각자)</button>
+            <button type="button" role="tab" class="ev-tab" data-ev="seal" aria-selected="false">인장 (적목인)</button>
+          </div>
+
+          <div class="viewer-controls">
+            <div class="toggle-group">
+              <button type="button" class="toggle-btn" id="zoomToggleBtn" aria-pressed="false">
+                🔍 물소뿔 대롱 확대
+              </button>
+              <button type="button" class="toggle-btn alt" id="guideToggleBtn" aria-pressed="false">
+                ⊞ 정본 대조선 표시
+              </button>
+            </div>
+            <span style="font-size:0.75rem;color:var(--ink-muted);" id="evProgressNote">1 / 3 열람</span>
+          </div>
+
+          <div class="viewer-stage" id="viewerStage">
+            <div class="viewer-stage-inner" id="svgContainer"></div>
+            <div class="lens-ring" aria-hidden="true"></div>
+            <span class="zoom-caption hidden" id="zoomCaption">확대 1.26× · 대롱 시야</span>
+          </div>
+
+          <div class="evidence-caption">
+            <div class="evidence-caption-row">
+              <span class="evidence-caption-title" id="evCaptionTitle"></span>
+              <span class="evidence-hint-tag" id="evHintTag"></span>
+            </div>
+            <p id="evCaptionText"></p>
+          </div>
+        </section>
+
+        <section class="verdict-pane" aria-label="단서 요약 및 진위 판정">
+          <div class="clue-checklist">
+            <h3>감정 기록 요약</h3>
+            <ul class="clue-list" id="clueList"></ul>
+          </div>
+
+          <div class="verdict-box" id="verdictBox">
+            <h3>진위 판정</h3>
+            <div class="verdict-choices">
+              <button type="button" class="choice-btn" data-choice="genuine" aria-pressed="false">진품 (眞品)</button>
+              <button type="button" class="choice-btn" data-choice="forged" aria-pressed="false">위조 (偽造)</button>
+            </div>
+            <button type="button" class="btn-submit" id="submitVerdictBtn" disabled>판정 제출하기</button>
+          </div>
+
+          <div class="feedback-card hidden" id="feedbackCard" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-note">
+      <div class="brand-credit">『묵적의 조운(墨跡之漕運)』 · 금천 단독</div>
+      <div>본 웹앱은 AI 도구와 협업하여 제작되었습니다. 사건·인물·감정 기록은 창작된 가상의 내용입니다.</div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "geumcheon_mukjeok_appraisal_v1";
+
+      const CASES = [
+        {
+          id: "case1",
+          code: "파일 ①",
+          shortTitle: "해문 2호 선창 부전",
+          title: "사건 파일 ① · 제2호선 출항 어음과 목판 조각",
+          day: "D-8 · 해문포 선창",
+          meta: "조운선 2호 화재 직후 선창과 덕신전에서 거둬들인 3종 물증입니다.",
+          answer: "forged",
+          answerLabel: "위조 (偽造)",
+          feedbackLines: [
+            "사흘은 말려야 손끝에 안 묻는 적목묵이 아직 젖어 있으니, 배가 뜬 뒤 찍은 출항 표식이 아니다.",
+            "‘門’ 자 끝이 오른쪽으로 비틀린 칼버릇과 깨진 비취 사인까지 겹쳤으니, 장부를 앞당겨 찍은 위조 물증이다."
+          ],
+          evidence: {
+            note: {
+              title: "덕신전(德信錢) 세 번째 어음 부전",
+              tag: "먹 건조도 · 날짜 대조",
+              summary: "표기 발행일은 ‘자정 전’이나 닥나무 결에 붉은 주사 먹이 덜 말라 번져 있고, 어제와 오늘 칸의 먹색이 서로 다릅니다.",
+              shortLabel: "어음",
+              shortValue: "젖은 적목묵 번짐 · 먹색 상이",
+              svgType: "note_wet"
+            },
+            block: {
+              title: "해문 세곡 2호 부적 목판 조각",
+              tag: "칼자국 · 나무결 점검",
+              summary: "‘門’ 자 오른쪽 세로획 아랫부분이 1푼쯤 빗나가 오른쪽으로 비틀렸고, 덜 마른 나무를 급히 파내어 보풀이 일었습니다.",
+              shortLabel: "목판",
+              shortValue: "‘門’ 세로획 1푼 비틀림 · 보풀",
+              svgType: "block_crooked"
+            },
+            seal: {
+              title: "부전 하단 적목인 날인",
+              tag: "관인/사인 형상 점검",
+              summary: "네모난 관인(方印)이 아니라 둥근 비취 사인(私印)으로 찍혀 있으며, 오른쪽 아래 모서리가 1푼 미만 깨져 있습니다.",
+              shortLabel: "인장",
+              shortValue: "둥근 비취 사인 · 우하단 결손",
+              svgType: "seal_chipped"
+            }
+          }
+        },
+        {
+          id: "case2",
+          code: "파일 ②",
+          shortTitle: "조창 보관용 대조본",
+          title: "사건 파일 ② · 해문포 조창 서고 대조 원판과 어음",
+          day: "D-6 · 조창 서고",
+          meta: "조창 안쪽 서고에 보관돼 있던 출항 전 대조용 정본 후보 3종입니다.",
+          answer: "genuine",
+          answerLabel: "진품 (眞品)",
+          feedbackLines: [
+            "묵이 닥나무 결 안쪽까지 굳어 손끝에 티끌 하나 묻지 않고, ‘門’ 자 세로획도 빗나감 없이 반듯하게 떨어졌다.",
+            "네모난 관인 테두리도 사면 모두 상한 데가 없으니, 가짜가 섞이기 전 서고에 남아 있던 진짜 대조본이다."
+          ],
+          evidence: {
+            note: {
+              title: "조창 보관용 선적 대금 어음",
+              tag: "먹 건조도 · 날짜 대조",
+              summary: "발행일 표기가 나흘 전이며, 적목묵이 닥나무 결 깊숙이 스며들어 완전히 마른 상태입니다. 장부 먹색도 고릅니다.",
+              shortLabel: "어음",
+              shortValue: "완전 건조 · 장부 먹색 균일",
+              svgType: "note_dry"
+            },
+            block: {
+              title: "해문포 조창 보관용 원판",
+              tag: "칼자국 · 나무결 점검",
+              summary: "바싹 말린 배나무 판에 정갈하게 새긴 양각으로, ‘門’ 자 세로획이 수직선에 정확히 맞고 칼끝 보풀이 없습니다.",
+              shortLabel: "목판",
+              shortValue: "수직 획 정렬 · 보풀 없음",
+              svgType: "block_clean"
+            },
+            seal: {
+              title: "해문조창 방인(方印) 날인",
+              tag: "관인/사인 형상 점검",
+              summary: "네모난 관인의 네 변과 모서리가 끊김 없이 선명하며, 인주가 일정한 압력으로 번짐 없이 고르게 안착했습니다.",
+              shortLabel: "인장",
+              shortValue: "네모난 관인 · 사면 무결손",
+              svgType: "seal_square"
+            }
+          }
+        },
+        {
+          id: "case3",
+          code: "파일 ③",
+          shortTitle: "폐사찰 화로 잔해",
+          title: "사건 파일 ③ · 서쪽 수로 폐암자 화로 속 반쪽 물증",
+          day: "D-5 · 폐사찰 돌방",
+          meta: "불타는 화로에서 건져 낸 반쪽 목판과 함께 회수된 어음·날인 조각입니다.",
+          answer: "forged",
+          answerLabel: "위조 (偽造)",
+          feedbackLines: [
+            "앞면만 번지르르하게 팠을 뿐 뒷면의 얇은 음각과 갓 배합한 소나무 진액 냄새까지 감추진 못했다.",
+            "깨진 사인 모서리를 관인 테두리로 덮어 두 번 눌렀으니, 빈 배를 태우고 세곡을 빼돌리려 꾸민 위조 물증이다."
+          ],
+          evidence: {
+            note: {
+              title: "그을린 회수 부전 조각",
+              tag: "먹 건조도 · 날짜 대조",
+              summary: "표기일은 ‘열흘 전’이나 불길에 그을린 안쪽에서 시큼한 생진액 냄새가 남고, 주사 가장자리가 새로 번져 있습니다.",
+              shortLabel: "어음",
+              shortValue: "표기일 불일치 · 생진액 번짐",
+              svgType: "note_scorched"
+            },
+            block: {
+              title: "‘해문 3호’ 반쪽 원판 (양면)",
+              tag: "뒷면 음각 · 칼버릇",
+              summary: "앞면 양각은 정돈돼 보이나 대조선으로 뒤집어 보면 뒷면에 얇은 음각(‘일만 석, 사리 전 출항’)과 비틀린 칼자국이 드러납니다.",
+              shortLabel: "목판",
+              shortValue: "뒷면 음각 숨김 · 비틀린 끝획",
+              svgType: "block_dual"
+            },
+            seal: {
+              title: "덧찍힌 이중 테두리 날인",
+              tag: "이중 압인 점검",
+              summary: "바깥에 네모난 관인 선을 흉내 냈지만, 안쪽에서 깨진 둥근 사인의 우하단 결손 흔적이 겹쳐 드러납니다.",
+              shortLabel: "인장",
+              shortValue: "이중 덧찍기 · 깨진 원형 자국",
+              svgType: "seal_double"
+            }
+          }
+        }
+      ];
+
+      const DEFAULT_STATE = {
+        activeCaseIndex: 0,
+        activeEv: "note",
+        zoomed: false,
+        showGuide: false,
+        selectedChoice: { case1: null, case2: null, case3: null },
+        results: {}, // { case1: { choice, correct } }
+        inspected: {
+          case1: { note: true, block: false, seal: false },
+          case2: { note: false, block: false, seal: false },
+          case3: { note: false, block: false, seal: false }
+        }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          if (typeof parsed !== "object" || parsed === null) return structuredClone(DEFAULT_STATE);
+          return {
+            ...structuredClone(DEFAULT_STATE),
+            ...parsed,
+            selectedChoice: { ...DEFAULT_STATE.selectedChoice, ...(parsed.selectedChoice || {}) },
+            results: { ...(parsed.results || {}) },
+            inspected: {
+              case1: { ...DEFAULT_STATE.inspected.case1, ...(parsed.inspected?.case1 || {}) },
+              case2: { ...DEFAULT_STATE.inspected.case2, ...(parsed.inspected?.case2 || {}) },
+              case3: { ...DEFAULT_STATE.inspected.case3, ...(parsed.inspected?.case3 || {}) }
+            }
+          };
+        } catch (err) {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // 저장 불가 환경에서는 메모리 상태만 유지
+        }
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+      }
+
+      function buildArtifactSVG(type, showGuide) {
+        const g = showGuide;
+        if (type === "note_wet") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="젖은 적목묵이 번진 덕신전 어음 부전">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <rect x="24" y="18" width="372" height="214" rx="2" fill="#FBF6EA" stroke="#BFB097" stroke-width="1.5"/>
+              <line x1="24" y1="62" x2="396" y2="62" stroke="#D7CCB8" stroke-width="1"/>
+              <line x1="112" y1="62" x2="112" y2="232" stroke="#D7CCB8" stroke-width="1"/>
+              <line x1="24" y1="120" x2="396" y2="120" stroke="#D7CCB8" stroke-width="1"/>
+              <line x1="24" y1="176" x2="396" y2="176" stroke="#D7CCB8" stroke-width="1"/>
+              <text x="42" y="46" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1E1B18">德信錢 · 2호선 선적 어음 부전</text>
+              <text x="378" y="46" text-anchor="end" font-size="11" fill="#7C7266">번호: 해문-02-03</text>
+              <text x="40" y="96" font-size="12" fill="#5A5248">표기 발행</text>
+              <text x="128" y="96" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#2A2622">자정 전 (전일 출항)</text>
+              <text x="40" y="152" font-size="12" fill="#5A5248">먹색 기록</text>
+              <rect x="126" y="135" width="96" height="24" rx="2" fill="#2C2722" opacity="0.92"/>
+              <text x="174" y="151" text-anchor="middle" font-size="11" fill="#FBF6EA">어제 칸 (진한 먹)</text>
+              <rect x="234" y="135" width="106" height="24" rx="2" fill="#6E5A4C" opacity="0.72"/>
+              <text x="287" y="151" text-anchor="middle" font-size="11" fill="#FBF6EA">오늘 칸 (옅은 생먹)</text>
+              <text x="40" y="208" font-size="12" fill="#5A5248">지문 반응</text>
+              <circle cx="166" cy="204" r="18" fill="#9E2A2B" opacity="0.22"/>
+              <ellipse cx="182" cy="206" rx="24" ry="12" fill="#9E2A2B" opacity="0.34"/>
+              <text x="220" y="208" font-size="12" font-weight="700" fill="#9E2A2B">만지면 붉은 줄 묻어남</text>
+              ${g ? `
+                <rect x="122" y="130" width="224" height="34" fill="none" stroke="#9E2A2B" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <circle cx="174" cy="205" r="28" fill="none" stroke="#9E2A2B" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <text x="224" y="182" font-size="10.5" font-weight="700" fill="#9E2A2B">시차 오류: 사흘 미만 건조</text>
+              ` : ""}
+            </svg>
+          `;
+        }
+        if (type === "note_dry") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="완전히 마른 조창 보관용 어음">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <rect x="24" y="18" width="372" height="214" rx="2" fill="#FBF6EA" stroke="#BFB097" stroke-width="1.5"/>
+              <line x1="24" y1="62" x2="396" y2="62" stroke="#D7CCB8" stroke-width="1"/>
+              <line x1="112" y1="62" x2="112" y2="232" stroke="#D7CCB8" stroke-width="1"/>
+              <line x1="24" y1="120" x2="396" y2="120" stroke="#D7CCB8" stroke-width="1"/>
+              <line x1="24" y1="176" x2="396" y2="176" stroke="#D7CCB8" stroke-width="1"/>
+              <text x="42" y="46" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1E1B18">해문포 조창 · 대조 보관 어음</text>
+              <text x="378" y="46" text-anchor="end" font-size="11" fill="#7C7266">번호: 조창-보관-09</text>
+              <text x="40" y="96" font-size="12" fill="#5A5248">표기 발행</text>
+              <text x="128" y="96" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#2A2622">나흘 전 (규정 건조일 충족)</text>
+              <text x="40" y="152" font-size="12" fill="#5A5248">먹색 기록</text>
+              <rect x="126" y="135" width="96" height="24" rx="2" fill="#2C2722" opacity="0.92"/>
+              <text x="174" y="151" text-anchor="middle" font-size="11" fill="#FBF6EA">이전 칸 (균일 먹)</text>
+              <rect x="234" y="135" width="106" height="24" rx="2" fill="#2C2722" opacity="0.92"/>
+              <text x="287" y="151" text-anchor="middle" font-size="11" fill="#FBF6EA">현재 칸 (동일 먹)</text>
+              <text x="40" y="208" font-size="12" fill="#5A5248">지문 반응</text>
+              <circle cx="166" cy="204" r="14" fill="none" stroke="#2B5B4C" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <text x="192" y="208" font-size="12" font-weight="700" fill="#2B5B4C">번짐·묻어남 전혀 없음</text>
+              ${g ? `
+                <rect x="122" y="130" width="224" height="34" fill="none" stroke="#2B5B4C" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <text x="220" y="182" font-size="10.5" font-weight="700" fill="#2B5B4C">정본 일치: 닥나무 결 안착 완료</text>
+              ` : ""}
+            </svg>
+          `;
+        }
+        if (type === "note_scorched") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="화로에 그을린 위조 부전 조각">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <path d="M24 22 H388 L394 115 L368 188 L334 228 H28 L22 145 Z" fill="#F4ECDB" stroke="#7A654C" stroke-width="2"/>
+              <path d="M368 188 L394 115 L398 232 H334 Z" fill="#352B23" opacity="0.65"/>
+              <line x1="24" y1="64" x2="390" y2="64" stroke="#CBBCA5" stroke-width="1"/>
+              <line x1="112" y1="64" x2="112" y2="228" stroke="#CBBCA5" stroke-width="1"/>
+              <text x="40" y="47" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#1E1B18">회수 부전 조각 (화로 잔해)</text>
+              <text x="40" y="99" font-size="12" fill="#5A5248">표기 발행</text>
+              <text x="128" y="99" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#2A2622">열흘 전 발행 표기</text>
+              <text x="40" y="150" font-size="12" fill="#5A5248">냄새 · 표면</text>
+              <ellipse cx="188" cy="146" rx="46" ry="16" fill="#9E2A2B" opacity="0.24"/>
+              <text x="128" y="150" font-size="12" font-weight="700" fill="#9E2A2B">시큼한 소나무 진액 잔존</text>
+              <text x="40" y="200" font-size="12" fill="#5A5248">주사 가장자리</text>
+              <circle cx="195" cy="196" r="19" fill="#9E2A2B" opacity="0.3"/>
+              <text x="224" y="200" font-size="12" fill="#5A5248">새로 덧칠한 번짐 흔적</text>
+              ${g ? `
+                <rect x="122" y="126" width="166" height="38" fill="none" stroke="#9E2A2B" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <text x="126" y="121" font-size="10.5" font-weight="700" fill="#9E2A2B">모순: 열흘 경과 ↔ 생진액 번짐</text>
+              ` : ""}
+            </svg>
+          `;
+        }
+        if (type === "block_crooked") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="세로획이 비틀리고 보풀이 인 위조 목판">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <rect x="34" y="22" width="352" height="206" rx="5" fill="#6F4432" stroke="#46281C" stroke-width="2"/>
+              <rect x="46" y="34" width="328" height="182" rx="3" fill="#7D4C38" stroke="#5B3324" stroke-width="1"/>
+              <g opacity="0.16" stroke="#361A10" stroke-width="1">
+                <path d="M48 60 Q180 54 372 64"/><path d="M48 108 Q220 116 372 104"/><path d="M48 164 Q160 156 372 172"/>
+              </g>
+              <text x="64" y="64" font-size="12" fill="#F2E2CF">해문 세곡 2호 · 양각 조각</text>
+              <g transform="translate(148, 72)">
+                <path d="M12 10 V120 M12 10 H52 V56 H12" fill="none" stroke="#F4D3BF" stroke-width="10" stroke-linecap="square"/>
+                <path d="M12 34 H52" fill="none" stroke="#F4D3BF" stroke-width="8"/>
+                <path d="M76 10 H116 V56 H76 Z" fill="none" stroke="#F4D3BF" stroke-width="9"/>
+                <path d="M116 10 L127 122" fill="none" stroke="#D9534F" stroke-width="10" stroke-linecap="round"/>
+                <path d="M121 96 L133 102 M123 110 L137 118 M124 121 L135 128" stroke="#F4D3BF" stroke-width="2.2"/>
+              </g>
+              <text x="210" y="206" text-anchor="middle" font-size="11.5" fill="#F2E2CF">‘門’ 우측 세로획 하단 1푼 비틀림 · 나무 보풀</text>
+              ${g ? `
+                <line x1="264" y1="68" x2="264" y2="196" stroke="#62E2C1" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="272" y="84" font-size="10.5" font-weight="700" fill="#62E2C1">정본 수직선</text>
+                <line x1="264" y1="184" x2="279" y2="184" stroke="#FFD166" stroke-width="2.5"/>
+                <text x="285" y="188" font-size="10.5" font-weight="700" fill="#FFD166">1푼 이탈</text>
+              ` : ""}
+            </svg>
+          `;
+        }
+        if (type === "block_clean") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="정본 기준선에 맞는 조창 보관용 목판">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <rect x="34" y="22" width="352" height="206" rx="5" fill="#5D422E" stroke="#3B291B" stroke-width="2"/>
+              <rect x="46" y="34" width="328" height="182" rx="3" fill="#6D4D35" stroke="#4D3523" stroke-width="1"/>
+              <g opacity="0.18" stroke="#2D1C10" stroke-width="1">
+                <path d="M48 64 Q190 60 372 65"/><path d="M48 118 Q210 120 372 117"/><path d="M48 170 Q180 166 372 172"/>
+              </g>
+              <text x="64" y="64" font-size="12" fill="#EFE4D3">해문포 조창 보관 원판 · 숙성 배나무</text>
+              <g transform="translate(148, 72)">
+                <path d="M12 10 V120 M12 10 H52 V56 H12" fill="none" stroke="#F4ECE0" stroke-width="10" stroke-linecap="square"/>
+                <path d="M12 34 H52" fill="none" stroke="#F4ECE0" stroke-width="8"/>
+                <path d="M76 10 H116 V56 H76 Z" fill="none" stroke="#F4ECE0" stroke-width="9"/>
+                <path d="M116 10 V120" fill="none" stroke="#F4ECE0" stroke-width="10" stroke-linecap="square"/>
+              </g>
+              <text x="210" y="206" text-anchor="middle" font-size="11.5" fill="#EFE4D3">‘門’ 세로획 수직 일치 · 보풀 없이 단정함</text>
+              ${g ? `
+                <line x1="264" y1="68" x2="264" y2="196" stroke="#62E2C1" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="272" y="84" font-size="10.5" font-weight="700" fill="#62E2C1">정본 수직 일치</text>
+              ` : ""}
+            </svg>
+          `;
+        }
+        if (type === "block_dual") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="뒷면에 음각 문구가 숨겨진 반쪽 원판">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <path d="M36 26 H344 L362 96 L338 158 L352 224 H36 Z" fill="#5A372B" stroke="#361E15" stroke-width="2"/>
+              <path d="M344 26 L362 96 L338 158 L352 224 H322 L310 156 L330 96 L316 26 Z" fill="#2A1E1A" opacity="0.72"/>
+              <text x="58" y="58" font-size="12" fill="#F2E2CF">${g ? "뒷면 투시: 숨겨진 얇은 음각" : "앞면: 해문 3호 반쪽 양각 (탄 자국)"}</text>
+              ${g ? `
+                <rect x="58" y="76" width="248" height="96" rx="3" fill="#2A1D18" stroke="#FFD166" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <text x="182" y="116" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#FFD166">일만 팔천 석 중 일만 석,</text>
+                <text x="182" y="144" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#FFD166">사리 전 출항</text>
+                <text x="182" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFD166">뒷면 음각 밀명 확인 · 우측 획 비틀림</text>
+              ` : `
+                <g transform="translate(116, 74)">
+                  <text x="0" y="58" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#F2E2CF">海門</text>
+                  <text x="108" y="58" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#F2E2CF">三</text>
+                  <path d="M68 72 L78 106" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <text x="182" y="200" text-anchor="middle" font-size="11.5" fill="#F2E2CF">‘정본 대조선 표시’를 눌러 뒷면 음각을 확인</text>
+              `}
+            </svg>
+          `;
+        }
+        if (type === "seal_chipped") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="우하단이 깨진 둥근 비취 사인">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <rect x="26" y="18" width="368" height="214" rx="2" fill="#FBF6EA" stroke="#BFB097" stroke-width="1.5"/>
+              <text x="44" y="44" font-size="12" fill="#7C7266">날인 대조 · 둥근 비취 사인(私印) 의심</text>
+              <g transform="translate(210, 128)">
+                <circle cx="0" cy="0" r="64" fill="rgba(158,42,43,0.08)" stroke="#9E2A2B" stroke-width="7"/>
+                <path d="M36 44 L54 60 L44 64 L31 48 Z" fill="#FBF6EA"/>
+                <text x="0" y="-8" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#9E2A2B">松海</text>
+                <text x="0" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#9E2A2B">行首</text>
+              </g>
+              <text x="210" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9E2A2B">관인(方印) 아님 · 우하단 모서리 결손</text>
+              ${g ? `
+                <rect x="144" y="62" width="132" height="132" fill="none" stroke="#2B5B4C" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <circle cx="256" cy="176" r="16" fill="none" stroke="#9E2A2B" stroke-width="2.2"/>
+                <text x="280" y="179" font-size="10.5" font-weight="700" fill="#9E2A2B">1푼 결손</text>
+              ` : ""}
+            </svg>
+          `;
+        }
+        if (type === "seal_square") {
+          return `
+            <svg viewBox="0 0 420 250" role="img" aria-label="사면이 끊김 없는 네모난 해문조창 관인">
+              <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+              <rect x="26" y="18" width="368" height="214" rx="2" fill="#FBF6EA" stroke="#BFB097" stroke-width="1.5"/>
+              <text x="44" y="44" font-size="12" fill="#7C7266">날인 대조 · 해문조창 정본 방인(方印)</text>
+              <g transform="translate(210, 128)">
+                <rect x="-58" y="-58" width="116" height="116" rx="2" fill="rgba(158,42,43,0.07)" stroke="#9E2A2B" stroke-width="7"/>
+                <rect x="-47" y="-47" width="94" height="94" fill="none" stroke="#9E2A2B" stroke-width="1.5"/>
+                <text x="0" y="-8" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#9E2A2B">海門</text>
+                <text x="0" y="24" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#9E2A2B">漕倉</text>
+              </g>
+              <text x="210" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B5B4C">네모난 관인 규격 일치 · 사면 무결손</text>
+              ${g ? `
+                <rect x="148" y="66" width="124" height="124" fill="none" stroke="#2B5B4C" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="282" y="132" font-size="10.5" font-weight="700" fill="#2B5B4C">규격 일치</text>
+              ` : ""}
+            </svg>
+          `;
+        }
+        // seal_double
+        return `
+          <svg viewBox="0 0 420 250" role="img" aria-label="관인 테두리 안에 깨진 사인이 덧찍힌 이중 인장">
+            <rect x="0" y="0" width="420" height="250" fill="#EAE2D3"/>
+            <rect x="26" y="18" width="368" height="214" rx="2" fill="#FBF6EA" stroke="#BFB097" stroke-width="1.5"/>
+            <text x="44" y="44" font-size="12" fill="#7C7266">날인 대조 · 이중 압인(덧찍기) 흔적</text>
+            <g transform="translate(210, 128)">
+              <rect x="-60" y="-60" width="120" height="120" rx="2" fill="rgba(158,42,43,0.06)" stroke="#9E2A2B" stroke-width="5.5" opacity="0.65"/>
+              <circle cx="4" cy="4" r="50" fill="none" stroke="#7E1F20" stroke-width="4.5" stroke-dasharray="145 14 140"/>
+              <text x="2" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#9E2A2B">海門</text>
+              <text x="2" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#9E2A2B">私印</text>
+            </g>
+            <text x="210" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9E2A2B">관인 흉내 외곽선 안쪽에 깨진 원형 자국 겹침</text>
+            ${g ? `
+              <circle cx="250" cy="166" r="18" fill="none" stroke="#9E2A2B" stroke-width="2.2"/>
+              <text x="274" y="169" font-size="10.5" font-weight="700" fill="#9E2A2B">중첩 결손</text>
+            ` : ""}
+          </svg>
+        `;
+      }
+
+      function render() {
+        const currentCase = CASES[state.activeCaseIndex];
+        const caseId = currentCase.id;
+        const result = state.results[caseId] || null;
+        const choice = state.selectedChoice[caseId] || null;
+
+        // Score chip
+        const solvedCount = Object.keys(state.results).length;
+        const correctCount = Object.values(state.results).filter(r => r.correct).length;
+        document.getElementById("scoreChip").textContent =
+          solvedCount === 0 ? "감정 0 / 3" : `감정 ${solvedCount} / 3 · 정답 ${correctCount}`;
+
+        // Case nav tabs
+        const navEl = document.getElementById("caseNav");
+        navEl.innerHTML = CASES.map((c, idx) => {
+          const r = state.results[c.id];
+          const badgeCls = r ? (r.correct ? "correct" : "wrong") : "pending";
+          const badgeTxt = r ? (r.correct ? "적중" : "오판") : "대기";
+          return `
+            <button type="button" class="case-tab" data-case-idx="${idx}" aria-selected="${idx === state.activeCaseIndex}">
+              <div class="case-tab-top">
+                <span>${c.code}</span>
+                <span class="status-dot ${badgeCls}">${badgeTxt}</span>
+              </div>
+              <div class="case-tab-title">${c.shortTitle}</div>
+            </button>
+          `;
+        }).join("");
+
+        // Summary card when all 3 cases solved
+        const summaryEl = document.getElementById("summaryCard");
+        if (solvedCount === CASES.length) {
+          let tierTitle = "수습 각수 (修習 刻手)";
+          let sealText = "수습\n각수";
+          let tierClass = "";
+          let tierDesc = "눈보다 손끝을 먼저 믿어야 하오. 물소뿔 대롱을 들고 마른 먹과 덜 마른 먹의 차이를 다시 짚어 보시오.";
+          if (correctCount === 3) {
+            tierTitle = "운각 수석 각수 (雲閣 首席 刻手)";
+            sealText = "운각\n수석";
+            tierClass = "tier-high";
+            tierDesc = "젖은 먹 한 방울, 빗나간 칼끝 1푼도 놓치지 않았소. 해문포의 위조 문서는 이제 당신 눈을 못 속이오.";
+          } else if (correctCount === 2) {
+            tierTitle = "해문포 명감정사 (海門浦 名鑑定士)";
+            sealText = "명감\n정사";
+            tierClass = "tier-mid";
+            tierDesc = "큰 맥은 정확히 짚었소. 다만 빗나간 세로획과 이중 압인의 미세한 시차를 한 번 더 대조해 보시오.";
+          }
+          summaryEl.classList.remove("hidden");
+          summaryEl.innerHTML = `
+            <div class="ending-seal ${tierClass}">${sealText.replace("\n", "<br/>")}</div>
+            <div class="summary-body">
+              <h2>최종 감정 결과 · ${correctCount} / 3 적중 — ${tierTitle}</h2>
+              <p>${tierDesc}</p>
+            </div>
+            <button type="button" class="btn-restart" id="restartAllBtn">다시 감정하기</button>
+          `;
+          document.getElementById("restartAllBtn").addEventListener("click", resetAll);
+        } else {
+          summaryEl.classList.add("hidden");
+        }
+
+        // Case header
+        document.getElementById("caseTitle").textContent = currentCase.title;
+        document.getElementById("caseMeta").textContent = currentCase.meta;
+        document.getElementById("caseDay").textContent = currentCase.day;
+
+        // Evidence tabs
+        const ev = currentCase.evidence[state.activeEv];
+        document.querySelectorAll(".ev-tab").forEach(btn => {
+          btn.setAttribute("aria-selected", String(btn.dataset.ev === state.activeEv));
+        });
+
+        // Mark inspected
+        state.inspected[caseId][state.activeEv] = true;
+        const inspectedCount = Object.values(state.inspected[caseId]).filter(Boolean).length;
+        document.getElementById("evProgressNote").textContent = `${inspectedCount} / 3 열람`;
+
+        // Toggles
+        const zoomBtn = document.getElementById("zoomToggleBtn");
+        const guideBtn = document.getElementById("guideToggleBtn");
+        const stage = document.getElementById("viewerStage");
+        const zoomCap = document.getElementById("zoomCaption");
+        zoomBtn.setAttribute("aria-pressed", String(state.zoomed));
+        guideBtn.setAttribute("aria-pressed", String(state.showGuide));
+        stage.classList.toggle("is-zoomed", state.zoomed);
+        zoomCap.classList.toggle("hidden", !state.zoomed);
+
+        // SVG render
+        document.getElementById("svgContainer").innerHTML = buildArtifactSVG(ev.svgType, state.showGuide);
+        document.getElementById("evCaptionTitle").textContent = ev.title;
+        document.getElementById("evHintTag").textContent = ev.tag;
+        document.getElementById("evCaptionText").textContent = ev.summary;
+
+        // Clue checklist
+        const clueListEl = document.getElementById("clueList");
+        clueListEl.innerHTML = ["note", "block", "seal"].map(key => {
+          const item = currentCase.evidence[key];
+          const seen = state.inspected[caseId][key];
+          return `
+            <li class="clue-item ${seen ? "checked" : ""}">
+              <span class="clue-label">${item.shortLabel}</span>
+              <span class="clue-val">${seen ? item.shortValue : "물증 탭을 눌러 확인"}</span>
+            </li>
+          `;
+        }).join("");
+
+        // Verdict choices & submit
+        document.querySelectorAll(".choice-btn").forEach(btn => {
+          const isPressed = (result ? result.choice : choice) === btn.dataset.choice;
+          btn.setAttribute("aria-pressed", String(isPressed));
+          btn.disabled = Boolean(result);
+        });
+        const submitBtn = document.getElementById("submitVerdictBtn");
+        submitBtn.disabled = Boolean(result) || !choice;
+        submitBtn.textContent = result ? "판정 제출 완료" : "판정 제출하기";
+
+        // Feedback card
+        const fbEl = document.getElementById("feedbackCard");
+        if (result) {
+          const nextIdx = CASES.findIndex((c, i) => i !== state.activeCaseIndex && !state.results[c.id]);
+          fbEl.className = `feedback-card ${result.correct ? "is-correct" : "is-wrong"}`;
+          fbEl.innerHTML = `
+            <div class="feedback-head">
+              <span class="feedback-verdict">${result.correct ? "적중" : "오판"} · 정해: ${currentCase.answerLabel}</span>
+              <span class="stamp-badge">${result.correct ? "감정 통과" : "재감정 권고"}</span>
+            </div>
+            <p class="feedback-comment">“${currentCase.feedbackLines[0]}<br/>${currentCase.feedbackLines[1]}”</p>
+            <span class="feedback-speaker">— 각수 노덕수</span>
+            ${nextIdx !== -1 ? `<button type="button" class="btn-next" id="nextCaseBtn">다음 사건 파일 열기 (${CASES[nextIdx].code})</button>` : ""}
+          `;
+          if (nextIdx !== -1) {
+            document.getElementById("nextCaseBtn").addEventListener("click", () => {
+              state.activeCaseIndex = nextIdx;
+              state.activeEv = "note";
+              state.zoomed = false;
+              state.showGuide = false;
+              saveState();
+              render();
+            });
+          }
+        } else {
+          fbEl.className = "feedback-card hidden";
+          fbEl.innerHTML = "";
+        }
+      }
+
+      function resetAll() {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        render();
+        showToast("감정 보드를 초기화했습니다.");
+      }
+
+      // Delegated events
+      document.getElementById("caseNav").addEventListener("click", e => {
+        const tab = e.target.closest(".case-tab");
+        if (!tab) return;
+        state.activeCaseIndex = Number(tab.dataset.caseIdx);
+        state.activeEv = "note";
+        saveState();
+        render();
+      });
+
+      document.getElementById("evidenceTabs").addEventListener("click", e => {
+        const tab = e.target.closest(".ev-tab");
+        if (!tab) return;
+        state.activeEv = tab.dataset.ev;
+        saveState();
+        render();
+      });
+
+      document.getElementById("zoomToggleBtn").addEventListener("click", () => {
+        state.zoomed = !state.zoomed;
+        saveState();
+        render();
+      });
+
+      document.getElementById("guideToggleBtn").addEventListener("click", () => {
+        state.showGuide = !state.showGuide;
+        saveState();
+        render();
+      });
+
+      document.querySelectorAll(".choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const currentCase = CASES[state.activeCaseIndex];
+          if (state.results[currentCase.id]) return;
+          state.selectedChoice[currentCase.id] = btn.dataset.choice;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("submitVerdictBtn").addEventListener("click", () => {
+        const currentCase = CASES[state.activeCaseIndex];
+        const choice = state.selectedChoice[currentCase.id];
+        if (!choice || state.results[currentCase.id]) return;
+        const correct = choice === currentCase.answer;
+        state.results[currentCase.id] = { choice, correct };
+        saveState();
+        render();
+        showToast(correct ? "정확히 감정했습니다." : "노덕수 각수의 해설을 확인해 보세요.");
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>

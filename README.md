@@ -1,9 +1,12 @@
 # 금천 AI 스토어 — Geumcheon AI Studio
 
-Geumcheon AI Studio의 에이전트 스킬과 AI 워크플로 가이드를 소개하는 공개 판매 페이지입니다.
+Geumcheon AI Studio의 에이전트 스킬, 실전 가이드, 무료 체험 미니앱, 서은 음원·OST를 모아 둔 통합 공개 허브입니다.
 
 - 공개 주소: https://junggakahn-arch.github.io/geumcheon-ai-store/
-- 원본 파일: `downloads/geumcheon_ai_store_manus.html` (2026-12-18, 마누스 제작·중현님 승인본)
 - 배포: GitHub Pages (`main` 브랜치 루트, `index.html`)
+- 포함 구성:
+  - 스킬 팩 번들 및 단품 상품 18종 (Gumroad 연결)
+  - 무료 체험 미니앱 (`apps/금천_묵적의조운_적목인감정보드_미니앱_2026-12-28.html`, `food-match-miniapp` 연결)
+  - 음원·OST (서은 데뷔 4곡 OST, 『망한 문파』 + 서은 OST 합본, 유튜브 `@kumpoong1` 5곡 MV)
 
-상품 구매 링크는 Gumroad(`junggakahn.gumroad.com`)로 연결됩니다.
+AI 도구와 협업하여 제작되었습니다.
